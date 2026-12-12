@@ -55,7 +55,7 @@ for name, js in (("leaflet", (d / "js/leaflet.js").read_text()), ("main", main))
 for leftover in ('img/photos/', 'href="css', 'src="img', 'src="js', 'href="img', "../fonts", 'href="fonts'):
     assert leftover not in html, leftover
 
-out = d.parent / "dist" / "villa-mehadrin.html"
+out = d / "dist" / "villa-mehadrin.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html)
 print(out, len(html) // 1024, "KB")
