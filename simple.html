@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>וילת בוטיק מהדרין · אור הגנוז</title>
+<meta name="description" content="וילת בוטיק מהדרין באור הגנוז שבגליל העליון: וילה נקייה ומרווחת לסופי שבוע, שבתות וחופשות משפחתיות. הזמנות בטלפון ובווטסאפ 054-8001138.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Heebo;font-weight:400 700;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400 700;font-display:swap;src:url(fonts/heebo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
+:root{--bg:#faf7f2;--card:#fff;--ink:#2a2622;--muted:#6f675e;--gold:#a8834a;--gold-d:#8a6a37;--line:#e9e2d7;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.25;margin-bottom:14px;font-weight:700}
+.kicker{color:var(--gold-d);font-weight:700;font-size:14px;letter-spacing:.04em;margin-bottom:6px}
+.lead{color:var(--muted);max-width:640px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:#1fa855;color:#fff}
+.btn-wa:hover{background:#178f47}
+.btn-line{border-color:currentColor}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-d)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:700;font-size:19px;text-decoration:none}
+.logo span{color:var(--gold-d)}
+.hdr nav{display:flex;gap:22px;font-size:15px}
+.hdr nav a{text-decoration:none;color:var(--muted)}
+.hdr nav a:hover{color:var(--ink)}
+.hdr .btn{padding:9px 16px;font-size:15px}
+@media (max-width:760px){.hdr nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#3b342c center/cover no-repeat;padding:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,16,12,.78),rgba(20,16,12,.3) 60%,rgba(20,16,12,.25))}
+.hero .wrap{position:relative;z-index:1;padding:0 0 64px}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.1;font-weight:700;margin-bottom:12px}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:560px;opacity:.92;margin-bottom:26px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-line{color:#fff}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.about img,.ph{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.ph{background:repeating-linear-gradient(45deg,#efe8dc 0 12px,#f5efe6 12px 24px);display:grid;place-items:center;color:var(--muted);font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts span{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:15px}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* amenities */
+.amen{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:32px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.item svg{width:28px;height:28px;flex:none;color:var(--gold)}
+.item b{display:block;font-size:17px}
+.item small{color:var(--muted);font-size:14.5px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:10px;margin-top:32px}
+.gal a{border-radius:10px;overflow:hidden;background:#e9e2d7}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal a:hover img{transform:scale(1.04)}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
+.gal a:last-child{grid-column:span 2}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.92);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}
+.lb .x{top:16px;left:16px}.lb .nx{left:16px;top:50%}.lb .pv{right:16px;top:50%}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:32px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.stars{color:#e3a72f;letter-spacing:2px;font-size:18px}
+.rev p{margin:10px 0 16px}
+.rev .who{font-weight:700;font-size:15px}
+.rev .src{color:var(--muted);font-size:13.5px}
+
+/* location */
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+.loc iframe{width:100%;height:340px;border:0;border-radius:var(--r);background:#e9e2d7}
+.loc .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.loc .btn-line{color:var(--ink)}
+@media (max-width:820px){.loc{grid-template-columns:1fr}}
+
+/* contact */
+.cta{background:#2a2622;color:#fff;text-align:center}
+.cta .lead{color:#cfc6b9;margin:0 auto 26px}
+.cta .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.cta .btn-line{color:#fff}
+.cta .tel{font-size:clamp(28px,5vw,40px);font-weight:700;direction:ltr;display:inline-block;margin-bottom:22px;text-decoration:none}
+footer{background:#211d1a;color:#a39a8e;font-size:14px;padding:22px 0;text-align:center}
+
+.fab{position:fixed;bottom:18px;left:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px;color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">וילת בוטיק <span>מהדרין</span></a>
+    <nav>
+      <a href="#about">הוילה</a>
+      <a href="#amenities">מה יש</a>
+      <a href="#gallery">תמונות</a>
+      <a href="#reviews">ביקורות</a>
+      <a href="#location">איך מגיעים</a>
+    </nav>
+    <a class="btn btn-wa wa" href="#"><svg><use href="#i-wa"/></svg>להזמנה</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>וילת בוטיק מהדרין</h1>
+    <p>וילה מרווחת בשתי קומות, עם בריכה, חצר ונוף להר מירון. באור הגנוז שבגליל העליון, לשבתות, לסופי שבוע ולחופשה משפחתית.</p>
+    <div class="btns">
+      <a class="btn btn-wa wa" href="#"><svg><use href="#i-wa"/></svg>בדיקת תאריכים בווטסאפ</a>
+      <a class="btn btn-line" href="tel:+972548001138"><svg><use href="#i-tel"/></svg>054-8001138</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="kicker">על הוילה</div>
+      <h2>שקט, נקיון ונוחות בלב הגליל</h2>
+      <p class="lead">וילת בוטיק מהדרין נמצאת במושב אור הגנוז, ליד מירון, מול נוף ההרים של הגליל העליון. בקומת הכניסה סלון גדול ומואר עם תקרה גבוהה, פינת אוכל עם שולחן ארוך לכל המשפחה ומטבח מאובזר. בחוץ מחכים בריכה, חצר עם דשא ופינות ישיבה, וגג עם פינג פונג וכדורגל שולחן.</p>
+      <div class="facts">
+        <span>📍 אור הגנוז, ליד מירון</span>
+        <span>🏊 בריכה בחצר</span>
+        <span>🏠 שתי קומות</span>
+        <span>🕯️ מתאימה לשבת</span>
+        <span>👨‍👩‍👧‍👦 למשפחות</span>
+      </div>
+    </div>
+    <div class="ph" id="aboutImg">כאן תיכנס תמונה</div>
+  </div>
+</section>
+
+<section class="amen" id="amenities">
+  <div class="wrap">
+    <div class="kicker">מה מחכה לכם</div>
+    <h2>כל מה שצריך לשהייה נוחה</h2>
+    <div class="grid">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 22c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></svg><div><b>בריכה</b><small>בריכה מוארת בחצר הוילה</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2M2 11a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2ZM4 17v2M20 17v2"/></svg><div><b>סלון גדול</b><small>תקרה גבוהה, ספות עור ונוף מהחלונות</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v10M19 10v10M8 6h8M12 6V3"/></svg><div><b>פינת אוכל גדולה</b><small>שולחן ארוך לסעודות שבת עם כל המשפחה</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/></svg><div><b>מטבח מאובזר</b><small>שני מקררים גדולים, תנורים וכיריים</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 16h20M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg><div><b>חדרי שינה נוחים</b><small>עם מזגן, טלוויזיה ויציאה למרפסת</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7M7 15h10l-5-12Z"/></svg><div><b>חצר ומרפסות</b><small>דשא, כיסאות תלויים ופינות ישיבה</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div><b>גג משחקים</b><small>פינג פונג וכדורגל שולחן עם נוף להרים</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3 3.7 6 7 6 10.3a6 6 0 0 1-12 0c0-3.3 3-6.6 6-10.3Z"/></svg><div><b>בר מים חמים וקרים</b><small>ומגבות בשפע לכל האורחים</small></div></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M8 6c0-2 2-4 4-4s4 2 4 4-2 4-4 4-4-2-4-4ZM5 22h14"/></svg><div><b>מתאימה לשבת</b><small>במושב דתי ושקט, ליד מירון</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="kicker">תמונות</div>
+    <h2>הצצה לוילה</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת">
+  <button class="x" aria-label="סגירה">×</button>
+  <button class="pv" aria-label="הקודמת">›</button>
+  <img alt="">
+  <button class="nx" aria-label="הבאה">‹</button>
+</div>
+
+<section class="amen" id="reviews">
+  <div class="wrap">
+    <div class="kicker">אורחים מספרים</div>
+    <h2>מה אמרו עלינו</h2>
+    <div class="revs">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"מאוד נהנינו בוילת בוטיק מהדרין. היינו לסוף שבוע, חמישי, שישי ושבת, והיה מקסים! הוילה הייתה נקייה מאוד, היו מגבות בשפע ובר מים חמים וקרים."</p>
+        <div class="who">אפרת פנחסי</div>
+        <div class="src">ביקורת בגוגל</div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"רצינו להודות על שבת מהנה במיוחד בוילת בוטיק מהדרין באור הגנוז. אירוח מושלם בוילה מטופחת, נקייה ומרווחת, עם חדרים מפוארים ומאובזרים היטב."</p>
+        <div class="who">Chavy F</div>
+        <div class="src">ביקורת בגוגל</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap loc">
+    <div>
+      <div class="kicker">איך מגיעים</div>
+      <h2>אור הגנוז, הגליל העליון</h2>
+      <p class="lead">המושב שוכן על הר מירון, דקות נסיעה מצפת ומקברי הצדיקים באזור. הכתובת המדויקת תישלח עם אישור ההזמנה.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="https://waze.com/ul?ll=33.006752,35.446403&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=33.006752,35.446403" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google Maps</a>
+      </div>
+    </div>
+    <iframe title="מפה: וילת בוטיק מהדרין" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=33.006752,35.446403&z=14&hl=iw&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>רוצים לבדוק תאריכים?</h2>
+    <p class="lead">שלחו הודעה או התקשרו, ונחזור אליכם עם זמינות ומחיר.</p>
+    <a class="tel" href="tel:+972548001138">054-8001138</a>
+    <div class="btns">
+      <a class="btn btn-wa wa" href="#"><svg><use href="#i-wa"/></svg>הודעה בווטסאפ</a>
+      <a class="btn btn-line" href="tel:+972548001138"><svg><use href="#i-tel"/></svg>התקשרו עכשיו</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> וילת בוטיק מהדרין · אור הגנוז</footer>
+
+<a class="fab wa" href="#" aria-label="הזמנה בווטסאפ"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+// Photos: put the files in img/ and list them here, best photo first (it becomes the big top image).
+const PHOTOS = ['pool.jpg','living-day.jpg','front.jpg','living.jpg','dining.jpg','kitchen.jpg','bedroom.jpg','bedroom-2.jpg','patio-room.jpg','terrace-evening.jpg','garden.jpg','roof-games.jpg'];
+
+const WA = 'https://wa.me/972548001138?text=' + encodeURIComponent('שלום, אשמח לבדוק תאריכים פנויים בוילת בוטיק מהדרין');
+document.querySelectorAll('.wa').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const gal = document.getElementById('gal');
+if (PHOTOS.length) {
+  document.querySelector('.hero').style.backgroundImage = `url(img/photos/${PHOTOS[0]})`;
+  const about = document.getElementById('aboutImg');
+  about.outerHTML = `<img src="img/photos/${PHOTOS[1] || PHOTOS[0]}" alt="וילת בוטיק מהדרין" loading="lazy">`;
+  PHOTOS.forEach((p, i) => {
+    gal.insertAdjacentHTML('beforeend', `<a href="img/photos/${p}" data-i="${i}"><img src="img/photos/${p}" alt="תמונה ${i + 1} מהוילה" loading="lazy"></a>`);
+  });
+} else {
+  for (let i = 0; i < 7; i++) gal.insertAdjacentHTML('beforeend', '<a><div class="ph" style="height:100%;aspect-ratio:auto">תמונה</div></a>');
+}
+
+// Lightbox
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+let cur = 0;
+const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = `img/photos/${PHOTOS[cur]}`; lb.classList.add('on'); };
+gal.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); show(+a.dataset.i); });
+lb.querySelector('.x').onclick = () => lb.classList.remove('on');
+lb.querySelector('.nx').onclick = () => show(cur + 1);
+lb.querySelector('.pv').onclick = () => show(cur - 1);
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('on'); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') lb.classList.remove('on');
+  if (e.key === 'ArrowLeft') show(cur + 1);
+  if (e.key === 'ArrowRight') show(cur - 1);
+});
+</script>
+</body>
+</html>

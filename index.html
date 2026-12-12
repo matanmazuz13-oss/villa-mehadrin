@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>וילת בוטיק מהדרין | וילה עם בריכה באור הגנוז, ליד מירון</title>
+    <meta name="description" content="וילת בוטיק מהדרין: וילת אירוח על שתי קומות במושב אור הגנוז, למרגלות הר מירון בגליל העליון. בריכה, חצר, גג משחקים ושולחן ארוך לכל המשפחה. לשבתות, לסופי שבוע ולחופשות.">
+    <meta name="theme-color" content="#111111">
+    <!-- A demo site, not the official one: keep it out of search results.
+         Remove this line (and the "demo-bar" strip below) if it becomes the official site. -->
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+    <!-- Link preview on WhatsApp / Instagram / Facebook.
+         When the site is online: put the full address in og:url, and make og:image a full address too
+         (e.g. https://example.co.il/img/og-share.jpg). -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="וילת בוטיק מהדרין">
+    <meta property="og:title" content="וילת בוטיק מהדרין | וילה עם בריכה באור הגנוז">
+    <meta property="og:description" content="וילה על שתי קומות עם בריכה, חצר וגג משחקים, מול הר מירון. אור הגנוז, הגליל העליון.">
+    <meta property="og:image" content="img/og-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="הבריכה המוארת של וילת בוטיק מהדרין בערב">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- For Google: what this place is and where -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "וילת בוטיק מהדרין",
+  "description": "וילת אירוח על שתי קומות במושב אור הגנוז, למרגלות הר מירון, עם בריכה, חצר וגג משחקים.",
+  "image": "img/og-share.jpg",
+  "telephone": "+972-54-800-1138",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "אור הגנוז",
+    "addressRegion": "הגליל העליון",
+    "addressCountry": "IL"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 33.006752, "longitude": 35.446403 },
+  "hasMap": "https://www.google.com/maps/place/%D7%95%D7%99%D7%9C%D7%AA+%D7%91%D7%95%D7%98%D7%99%D7%A7+%D7%9E%D7%94%D7%93%D7%A8%D7%99%D7%9F/@33.006752,35.446403,17z/data=!4m6!3m5!1s0x151c2427c700d449:0x74597dc47c68e5ba!8m2!3d33.006752!4d35.446403",
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "בריכה", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "גינה", "value": true }
+  ]
+}
+    </script>
+
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preload" href="fonts/suez-one-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M8.6 3.5 6 3.8C4.7 4 3.8 5.2 4 6.5c.9 7 6.5 12.6 13.5 13.5 1.3.2 2.5-.7 2.7-2l.3-2.6-4.2-1.8-1.9 2c-2.6-1.2-4.8-3.4-6-6l2-1.9z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+        <symbol id="i-waze" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 10.6c0-4.2-3.7-7.1-8.1-7.1-4.6 0-8 3.2-8 7.4 0 1.2-.5 2.3-1.4 2.9.9 1.6 2.2 2.7 3.7 3.2"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8.6 17.6c1 .3 2.2.5 3.6.5 1.1 0 2.1-.1 3-.4m4.1-2.4a6.6 6.6 0 0 0 1.2-4.7"/><circle cx="7.2" cy="18.6" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.9" cy="18.6" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="9.5" r=".9" fill="currentColor"/><circle cx="15" cy="9.5" r=".9" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.6 12.6c1.4 1.3 3.8 1.3 5.2 0"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></symbol>
+        <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-bird" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M1.5 13.2C3.6 9.4 6.6 8.4 11 16c4.4-7.6 7.4-6.6 9.5-2.8M13.2 6.6c.8-1.6 2-2 3.9.9 1.9-2.9 3.1-2.5 3.9-.9"/></symbol>
+        <symbol id="i-binoc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.6" cy="15.6" r="3.6"/><circle cx="17.4" cy="15.6" r="3.6"/><path d="M10.2 15.4h3.6M3.4 13.9 6 5.5h3l.9 7.2M20.6 13.9 18 5.5h-3l-.9 7.2"/></g></symbol>
+        <symbol id="i-waves" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M2.5 8c1.6-1.4 3.1-1.4 4.7 0s3.1 1.4 4.7 0 3.1-1.4 4.7 0 3.1 1.4 4.7 0M2.5 12.5c1.6-1.4 3.1-1.4 4.7 0s3.1 1.4 4.7 0 3.1-1.4 4.7 0 3.1 1.4 4.7 0M2.5 17c1.6-1.4 3.1-1.4 4.7 0s3.1 1.4 4.7 0 3.1-1.4 4.7 0 3.1 1.4 4.7 0"/></symbol>
+        <!-- logo: a gold seal with the letter mem and two olive branches (also img/logo.svg) -->
+        <symbol id="i-logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="currentColor" stroke-width=".6"/><g fill="currentColor"><g><path d="M19.49 37.89 L18.53 37.54 L17.60 37.12 L16.70 36.64 L15.84 36.10 L15.01 35.50 L14.23 34.85 L13.50 34.14 L12.82 33.38 L12.19 32.58 L11.62 31.74 L11.11 30.85 L10.66 29.94 L10.28 28.99 L9.97 28.02 L9.72 27.04 L9.54 26.03 L9.44 25.02 L9.40 24.00 L9.44 22.98 L9.54 21.97 L9.72 20.96 L9.97 19.98 L10.28 19.01" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round"/><ellipse cx="15.70" cy="34.83" rx="1.65" ry="0.95" transform="rotate(250 15.70 34.83)"/><ellipse cx="14.95" cy="36.52" rx="1.32" ry="0.8" transform="rotate(174 14.95 36.52)"/><ellipse cx="12.89" cy="31.93" rx="1.65" ry="0.95" transform="rotate(267 12.89 31.93)"/><ellipse cx="11.69" cy="33.33" rx="1.32" ry="0.8" transform="rotate(191 11.69 33.33)"/><ellipse cx="11.06" cy="28.34" rx="1.65" ry="0.95" transform="rotate(284 11.06 28.34)"/><ellipse cx="9.50" cy="29.32" rx="1.32" ry="0.8" transform="rotate(208 9.50 29.32)"/><ellipse cx="10.36" cy="24.36" rx="1.65" ry="0.95" transform="rotate(301 10.36 24.36)"/><ellipse cx="8.58" cy="24.85" rx="1.32" ry="0.8" transform="rotate(225 8.58 24.85)"/><ellipse cx="10.85" cy="20.36" rx="1.65" ry="0.95" transform="rotate(318 10.85 20.36)"/><ellipse cx="9.00" cy="20.30" rx="1.32" ry="0.8" transform="rotate(242 9.00 20.30)"/><ellipse cx="10.83" cy="17.50" rx="1.8" ry=".9" transform="rotate(290 10.83 17.50)"/></g><g transform="matrix(-1 0 0 1 48 0)"><path d="M19.49 37.89 L18.53 37.54 L17.60 37.12 L16.70 36.64 L15.84 36.10 L15.01 35.50 L14.23 34.85 L13.50 34.14 L12.82 33.38 L12.19 32.58 L11.62 31.74 L11.11 30.85 L10.66 29.94 L10.28 28.99 L9.97 28.02 L9.72 27.04 L9.54 26.03 L9.44 25.02 L9.40 24.00 L9.44 22.98 L9.54 21.97 L9.72 20.96 L9.97 19.98 L10.28 19.01" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round"/><ellipse cx="15.70" cy="34.83" rx="1.65" ry="0.95" transform="rotate(250 15.70 34.83)"/><ellipse cx="14.95" cy="36.52" rx="1.32" ry="0.8" transform="rotate(174 14.95 36.52)"/><ellipse cx="12.89" cy="31.93" rx="1.65" ry="0.95" transform="rotate(267 12.89 31.93)"/><ellipse cx="11.69" cy="33.33" rx="1.32" ry="0.8" transform="rotate(191 11.69 33.33)"/><ellipse cx="11.06" cy="28.34" rx="1.65" ry="0.95" transform="rotate(284 11.06 28.34)"/><ellipse cx="9.50" cy="29.32" rx="1.32" ry="0.8" transform="rotate(208 9.50 29.32)"/><ellipse cx="10.36" cy="24.36" rx="1.65" ry="0.95" transform="rotate(301 10.36 24.36)"/><ellipse cx="8.58" cy="24.85" rx="1.32" ry="0.8" transform="rotate(225 8.58 24.85)"/><ellipse cx="10.85" cy="20.36" rx="1.65" ry="0.95" transform="rotate(318 10.85 20.36)"/><ellipse cx="9.00" cy="20.30" rx="1.32" ry="0.8" transform="rotate(242 9.00 20.30)"/><ellipse cx="10.83" cy="17.50" rx="1.8" ry=".9" transform="rotate(290 10.83 17.50)"/></g></g><text x="24" y="30.4" text-anchor="middle" font-family="'Suez One', HD, serif" font-size="16" fill="currentColor">מ</text></symbol>
+    </svg>
+
+    <a class="skip" href="#main">דילוג לתוכן</a>
+
+    <!-- Demo notice at the top of every screen. To remove it: delete this block (the header moves back up by itself). -->
+    <div class="demo-bar" role="note">
+        <span class="demo-tag">אתר לדוגמה</span>
+        <span class="demo-long">זה לא האתר הרשמי של וילת בוטיק מהדרין, והמידע בו אינו מחייב</span>
+        <span class="demo-short">לא האתר הרשמי</span>
+    </div>
+
+    <!-- Header -->
+    <header class="hdr">
+        <div class="wrap hdr-in">
+            <a class="logo" href="#top" aria-label="וילת בוטיק מהדרין, לראש העמוד"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span>וילת מהדרין</span></a>
+            <nav class="nav" aria-label="ניווט ראשי">
+                <a href="#house">הבית</a>
+                <a href="#amenities">מה יש</a>
+                <a href="#gallery">גלריה</a>
+                <a href="#reviews">ביקורות</a>
+                <a href="#area">באזור</a>
+                <a href="#location">איך מגיעים</a>
+            </nav>
+            <div class="hdr-end">
+                <a class="btn btn-ghost hdr-call" data-tel href="#">
+                    <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="hdr-call-num" data-phone-text></span>
+                </a>
+                <button type="button" class="btn btn-gold hdr-book" data-book>הזמנה</button>
+                <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="תפריט">
+                    <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="wrap" aria-label="תפריט">
+            <a href="#house">הבית</a>
+            <a href="#amenities">מה יש</a>
+            <a href="#gallery">גלריה</a>
+            <a href="#reviews">ביקורות</a>
+            <a href="#area">באזור</a>
+            <a href="#location">איך מגיעים</a>
+        </nav>
+        <div class="wrap mm-actions">
+            <button type="button" class="btn btn-gold" data-book>בדיקת זמינות</button>
+            <a class="btn btn-line" data-tel href="#">
+                <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-phone-text></span>
+            </a>
+        </div>
+    </div>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <picture class="hero-bg">
+                <img src="img/photos/pool.jpg" alt="וילת בוטיק מהדרין בערב: הבית המואר והבריכה" fetchpriority="high">
+            </picture>
+            <div class="wrap hero-in">
+                <h1 class="reveal">שבת שקטה<br>מול הרי הגליל</h1>
+                <p class="hero-sub reveal">וילה מרווחת על שתי קומות במושב אור הגנוז, למרגלות הר מירון, עם בריכה, חצר ירוקה וגג משחקים. לשבתות, לסופי שבוע ולחופשות עם כל המשפחה.</p>
+            </div>
+            <a class="hero-rating reveal" data-google-link href="#" target="_blank" rel="noopener">
+                <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+                <span><b data-rating></b> מתוך 5 בגוגל</span>
+            </a>
+        </section>
+
+        <!-- Booking bar right under the opening photo: dates and guests, then the full form opens filled in -->
+        <div class="wrap qb-wrap">
+            <form class="qb" id="quick-book" novalidate aria-label="בדיקת זמינות">
+                <label class="qb-f"><span>הגעה</span><input type="date" name="in"></label>
+                <label class="qb-f"><span>עזיבה</span><input type="date" name="out"></label>
+                <label class="qb-f"><span>אורחים</span><input type="number" name="guests" min="1" max="30" value="2" inputmode="numeric"></label>
+                <button type="submit" class="btn btn-gold">בדיקת זמינות</button>
+            </form>
+            <p class="qb-note"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> בלי התחייבות: ההודעה נשלחת אלינו בוואטסאפ, ונחזור אליכם עם זמינות ומחיר.</p>
+        </div>
+
+        <!-- The house: three spaces -->
+        <section class="sec" id="house">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <h2>שתי קומות,<br>מקום לכל המשפחה</h2>
+                    </div>
+                    <a class="btn btn-line" href="#gallery">לכל התמונות</a>
+                </div>
+                <div class="spaces">
+                    <button type="button" class="space reveal" data-space="living">
+                        <span class="space-img"><img src="img/photos/living-day.jpg" alt="" loading="lazy"></span>
+                        <span class="space-body">
+                            <span class="label">בפנים</span>
+                            <span class="space-title">הסלון, פינת האוכל והמטבח</span>
+                            <span class="space-sub">תקרה גבוהה, שולחן ארוך לסעודות ומטבח מאובזר</span>
+                            <span class="space-more"><span data-count></span> תמונות <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                        </span>
+                    </button>
+                    <button type="button" class="space reveal" data-space="bedrooms">
+                        <span class="space-img"><img src="img/photos/bedroom.jpg" alt="" loading="lazy"></span>
+                        <span class="space-body">
+                            <span class="label">לישון</span>
+                            <span class="space-title">חדרי השינה</span>
+                            <span class="space-sub">מיטות זוגיות, מצעים לבנים, מזגן ויציאה למרפסת</span>
+                            <span class="space-more"><span data-count></span> תמונות <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                        </span>
+                    </button>
+                    <button type="button" class="space reveal" data-space="outside">
+                        <span class="space-img"><img src="img/photos/garden.jpg" alt="" loading="lazy"></span>
+                        <span class="space-body">
+                            <span class="label">בחוץ</span>
+                            <span class="space-title">הבריכה, החצר והגג</span>
+                            <span class="space-sub">בריכה מוארת, גינה עם כיסאות תלויים וגג משחקים</span>
+                            <span class="space-more"><span data-count></span> תמונות <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Amenities: wide photo, then numbered cards -->
+        <section class="amenities" id="amenities">
+            <div class="amen-box">
+                <img class="amen-bg" src="img/photos/terrace-evening.jpg" alt="" loading="lazy">
+                <div class="wrap-in">
+                    <h2 class="reveal">כל מה שצריך לחופשה</h2>
+                    <div class="amen-grid">
+                        <article class="amen reveal">
+                            <h3>בריכה</h3>
+                            <p>בריכה מוארת בחצר הוילה, עם פינות ישיבה ומיטות שיזוף. אפשר לשחות גם אחרי השקיעה.</p>
+                        </article>
+                        <article class="amen reveal">
+                            <h3>גג משחקים</h3>
+                            <p>פינג פונג וכדורגל שולחן על הגג, מול הנוף של הר מירון. הילדים לא ירצו לרדת.</p>
+                        </article>
+                        <article class="amen reveal">
+                            <h3>פינת אוכל גדולה</h3>
+                            <p>שולחן ארוך לסעודות שבת עם כל המשפחה, ליד סלון מרווח עם תקרה גבוהה.</p>
+                        </article>
+                        <article class="amen reveal">
+                            <h3>מטבח מאובזר</h3>
+                            <p>שני מקררים גדולים, תנורים וכיריים, ובר מים חמים וקרים לשבת.</p>
+                        </article>
+                    </div>
+                    <ul class="facts reveal" aria-label="בקצרה" hidden></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="sec" id="about">
+            <div class="wrap">
+                <div class="split">
+                    <div class="split-text reveal">
+                        <h2>בית גדול<br>במושב שקט</h2>
+                        <p>וילת בוטיק מהדרין נמצאת במושב אור הגנוז, על מורדות הר מירון ודקות נסיעה מצפת. מסביב יש שקט, אוויר הרים ונוף פתוח, ובערב רואים את ההר מהמרפסת.</p>
+                        <p>בפנים מחכים לכם מרחב, ניקיון ומגבות בשפע, ומקום לכל המשפחה סביב שולחן אחד. בחוץ: בריכה, חצר ירוקה וגג משחקים, ואת כל השאר אפשר להשאיר לנוף.</p>
+                        <button type="button" class="btn btn-dark" data-wa="שלום, אשמח לשמוע פרטים על וילת בוטיק מהדרין">
+                            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> לשיחה איתנו בוואטסאפ
+                        </button>
+                    </div>
+                    <div class="split-img reveal">
+                        <img src="img/photos/dining.jpg" alt="פינת האוכל, עם שולחן ארוך לכל המשפחה" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A day at the house: polaroid photos (filled from DAY in js/main.js) -->
+        <section class="sec sec-tight sec-mist day" id="day" aria-labelledby="day-title">
+            <div class="wrap">
+                <div class="day-head reveal">
+                    <h2 id="day-title">מהבוקר ועד הלילה</h2>
+                </div>
+                <div class="pola-board"></div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="sec sec-tight" id="reviews">
+            <div class="wrap">
+                <div class="rv">
+                    <div class="rv-text reveal">
+                        <h2>מה אומרים<br>האורחים</h2>
+                        <div class="rv-score">
+                            <b class="rating-big" data-rating></b>
+                            <div>
+                                <span class="stars stars-gold" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+                                <p>הדירוג בגוגל, מתוך 5</p>
+                            </div>
+                        </div>
+                        <a class="btn btn-dark" data-google-link href="#" target="_blank" rel="noopener">לקריאת הביקורות בגוגל</a>
+                    </div>
+                    <figure class="rv-photos reveal">
+                        <img class="rv-a" src="img/photos/living.jpg" alt="הסלון ופינת האוכל בערב" loading="lazy">
+                        <img class="rv-b" src="img/photos/bedroom-2.jpg" alt="חדר שינה, עם מגבות מוכנות על המיטה" loading="lazy">
+                        <figcaption>צילומים שאורחים העלו לגוגל</figcaption>
+                    </figure>
+                </div>
+                <div class="reviews"></div>
+            </div>
+        </section>
+
+        <!-- Evenings (feature over a photo) -->
+        <section class="feature" id="evenings">
+            <div class="feature-img reveal">
+                <img src="img/photos/terrace-evening.jpg" alt="המרפסת בערב, מול הר מירון" loading="lazy">
+            </div>
+            <div class="feature-box reveal">
+                <h2>כשההר מחשיך,<br>הבריכה נדלקת</h2>
+                <p>השקיעה צובעת את הר מירון, הבריכה מתמלאת באור כחול והמרפסת מחכה עם כוס תה. זה הזמן לשבת בחוץ עם כל המשפחה, בלי לתכנן כלום.</p>
+                <button type="button" class="btn btn-gold" data-book>בדיקת זמינות</button>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="sec" id="gallery">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <h2>תסתכלו מסביב</h2>
+                    </div>
+                </div>
+                <div class="gallery"></div>
+            </div>
+        </section>
+
+        <!-- Around -->
+        <section class="sec sec-tight sec-dark area-sec" id="area">
+            <img class="sec-bg" src="img/photos/roof-games.jpg" alt="" loading="lazy">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div>
+                        <h2>הכול קרוב</h2>
+                    </div>
+                    <p class="sec-aside">אור הגנוז נמצא על מורדות הר מירון, בגליל העליון. קרוב למירון ולצפת, למסלולי טבע ולנופים הכי יפים של הגליל.</p>
+                </div>
+                <div class="area">
+                    <article class="place reveal">
+                        <div class="place-top">
+                            <p class="place-time"><b>5</b> דקות</p>
+                            <svg class="place-ic" aria-hidden="true"><use href="#i-pin"/></svg>
+                        </div>
+                        <h3>מירון</h3>
+                        <p>קבר רבי שמעון בר יוחאי והעתיקות של מירון, ממש ליד המושב.</p>
+                    </article>
+                    <article class="place reveal">
+                        <div class="place-top">
+                            <p class="place-time"><b>10</b> דקות</p>
+                            <svg class="place-ic" aria-hidden="true"><use href="#i-bird"/></svg>
+                        </div>
+                        <h3>שמורת הר מירון</h3>
+                        <p>שבילי הליכה ביער, תצפיות על הגליל ומסלולים קצרים שמתאימים גם לילדים.</p>
+                    </article>
+                    <article class="place reveal">
+                        <div class="place-top">
+                            <p class="place-time"><b>15</b> דקות</p>
+                            <svg class="place-ic" aria-hidden="true"><use href="#i-binoc"/></svg>
+                        </div>
+                        <h3>העיר העתיקה בצפת</h3>
+                        <p>סמטאות, בתי כנסת עתיקים, גלריות ונוף פתוח לכל הגליל.</p>
+                    </article>
+                </div>
+                <!-- Drive times are approximate: worth checking with the owner -->
+                <div class="more-near reveal">
+                    <p class="more-near-h">ועוד בסביבה</p>
+                    <ul>
+                        <li><b>נחל עמוד</b> כ-15 דקות</li>
+                        <li><b>עמוקה</b> כ-20 דקות</li>
+                        <li><b>ראש פינה</b> כ-25 דקות</li>
+                        <li><b>הכנרת</b> כ-35 דקות</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location -->
+        <section class="sec sec-tight" id="location">
+            <div class="wrap">
+                <div class="loc">
+                    <div class="loc-text reveal">
+                        <h2 data-address-title></h2>
+                        <p>על מורדות הר מירון, דקות מצפת. הכתובת המדויקת נשלחת עם אישור ההזמנה.</p>
+                        <div class="loc-btns">
+                            <a class="btn btn-dark" href="https://waze.com/ul" target="_blank" rel="noopener">
+                                <svg class="ic" aria-hidden="true"><use href="#i-waze"/></svg> ניווט ב-Waze
+                            </a>
+                            <a class="btn btn-line" href="https://www.google.com/maps/search/" target="_blank" rel="noopener">
+                                <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Google Maps
+                            </a>
+                        </div>
+                        <ul class="contact-list">
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-address></span></li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a data-tel href="#"><span data-phone-text></span></a></li>
+                            <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><a href="#" data-wa="שלום, אשמח לשמוע פרטים על וילת בוטיק מהדרין">וואטסאפ</a></li>
+                        </ul>
+                    </div>
+                    <div class="map reveal">
+                        <div class="map-canvas" role="region" aria-label="מפה: המיקום של וילת בוטיק מהדרין"></div>
+                        <div class="map-switch" role="group" aria-label="סוג המפה">
+                            <button type="button" data-t="k" aria-pressed="true">לוויין</button>
+                            <button type="button" data-t="m" aria-pressed="false">מפה</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ftr">
+        <div class="wrap ftr-grid">
+            <div class="ftr-brand">
+                <a class="logo logo-dark" href="#top"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span>וילת מהדרין</span></a>
+                <p>אירוח בוטיק באור הגנוז</p>
+                <div class="ftr-icons">
+                    <a href="#" data-wa="שלום, אשמח לשמוע פרטים על וילת בוטיק מהדרין" aria-label="וואטסאפ"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
+                    <a data-tel href="#" aria-label="טלפון"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
+                    <a href="https://waze.com/ul" target="_blank" rel="noopener" aria-label="ניווט ב-Waze"><svg class="ic" aria-hidden="true"><use href="#i-waze"/></svg></a>
+                    <a data-social="instagram" hidden target="_blank" rel="noopener" aria-label="אינסטגרם"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg></a>
+                    <a data-social="facebook" hidden target="_blank" rel="noopener" aria-label="פייסבוק"><svg class="ic" aria-hidden="true"><use href="#i-fb"/></svg></a>
+                </div>
+            </div>
+            <nav aria-label="ניווט בתחתית העמוד">
+                <h2 class="ftr-h">ניווט</h2>
+                <a href="#house">הבית</a>
+                <a href="#amenities">מה יש</a>
+                <a href="#gallery">גלריה</a>
+                <a href="#area">באזור</a>
+                <a href="#location">איך מגיעים</a>
+            </nav>
+            <div>
+                <h2 class="ftr-h">מידע</h2>
+                <a href="#accessibility" data-dlg="accessibility">הצהרת נגישות</a>
+                <a href="#privacy" data-dlg="privacy">מדיניות פרטיות</a>
+            </div>
+            <div>
+                <h2 class="ftr-h">יצירת קשר</h2>
+                <p data-address></p>
+                <a data-tel href="#"><span data-phone-text></span></a>
+                <a href="#" data-wa="שלום, אשמח לשמוע פרטים על וילת בוטיק מהדרין">וואטסאפ</a>
+            </div>
+        </div>
+        <div class="wrap ftr-bottom">
+            <p>אתר לדוגמה בלבד, ולא האתר הרשמי של וילת בוטיק מהדרין. המידע, המחירים והזמינות נקבעים מול המארחים.</p>
+        </div>
+    </footer>
+
+    <!-- Phones: booking bar at the bottom of the screen -->
+    <div class="mbar" aria-hidden="true">
+        <button type="button" class="btn btn-gold" data-book tabindex="-1">בדיקת זמינות</button>
+        <a class="mbar-ic" data-tel href="#" aria-label="חיוג" tabindex="-1"><svg class="ic"><use href="#i-phone"/></svg></a>
+        <a class="mbar-ic" href="#" data-wa="שלום, אשמח לשמוע פרטים על וילת בוטיק מהדרין" aria-label="וואטסאפ" tabindex="-1"><svg class="ic"><use href="#i-wa"/></svg></a>
+    </div>
+
+    <!-- Availability request: opens WhatsApp with a ready message -->
+    <dialog class="dlg book-dlg" id="dlg-book" aria-labelledby="book-title">
+        <form class="dlg-in" method="dialog" novalidate>
+            <button type="button" class="dlg-close" aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <div class="dlg-photos" aria-hidden="true">
+                <img src="img/photos/pool.jpg" alt="" loading="lazy">
+                <img src="img/photos/living-day.jpg" alt="" loading="lazy">
+                <img src="img/photos/bedroom.jpg" alt="" loading="lazy">
+            </div>
+            <h2 id="book-title">בדיקת זמינות</h2>
+            <p class="dlg-lead">ממלאים תאריכים, ונפתחת הודעת וואטסאפ מוכנה. נחזור אליכם עם זמינות ומחיר.</p>
+            <div class="f-row">
+                <label class="f"><span>הגעה</span><input type="date" name="in" required></label>
+                <label class="f"><span>עזיבה</span><input type="date" name="out" required></label>
+            </div>
+            <div class="f-row">
+                <label class="f"><span>מבוגרים</span><input type="number" name="adults" min="1" max="30" value="2" inputmode="numeric"></label>
+                <label class="f"><span>ילדים</span><input type="number" name="kids" min="0" max="30" value="0" inputmode="numeric"></label>
+            </div>
+            <label class="f"><span>שם</span><input type="text" name="name" autocomplete="name"></label>
+            <label class="f"><span>משהו שחשוב לנו לדעת? <small>(לא חובה)</small></span><textarea name="note" rows="2"></textarea></label>
+            <p class="f-error" role="alert" hidden></p>
+            <p class="nights" aria-live="polite"></p>
+            <button type="submit" class="btn btn-gold btn-block">
+                <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> שליחה בוואטסאפ
+            </button>
+            <p class="dlg-alt">מעדיפים לדבר? <a data-tel href="#"><span data-phone-text></span></a></p>
+        </form>
+    </dialog>
+
+    <!-- Accessibility statement -->
+    <dialog class="dlg doc-dlg" id="dlg-accessibility" aria-labelledby="acc-title">
+        <div class="dlg-in">
+            <button type="button" class="dlg-close" aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <h2 id="acc-title">הצהרת נגישות</h2>
+            <p>בוילת בוטיק מהדרין חשוב לנו שכל אחד ואחת יוכלו להשתמש באתר בקלות, כולל אנשים עם מוגבלות. פעלנו להתאים את האתר לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי ת״י 5568 ברמה AA, ככל שניתן.</p>
+            <h3>מה עשינו באתר</h3>
+            <ul>
+                <li>אפשר לגלוש בכל האתר עם מקלדת בלבד, וכל רכיב שמקבל פוקוס מסומן בבירור.</li>
+                <li>האתר מותאם לקוראי מסך: לכפתורים ולקישורים יש שמות ברורים, ולתמונות יש תיאור.</li>
+                <li>הניגודיות בין הטקסט לרקע מספיקה לקריאה נוחה.</li>
+                <li>אפשר להגדיל את הטקסט עד פי 2 בלי שהתוכן יישבר.</li>
+                <li>כשמכשיר מוגדר ל"הפחתת תנועה", האנימציות באתר נעצרות.</li>
+                <li>האתר מותאם למחשב, לטאבלט ולטלפון.</li>
+            </ul>
+            <h3>חלקים שעשויים להיות פחות נגישים</h3>
+            <p>המפה בחלק "איך מגיעים" עלולה להיות קשה לשימוש עם קורא מסך. הכתובת המלאה כתובה ליד המפה, ויש כפתורי ניווט ב-Waze וב-Google Maps.</p>
+            <div class="acc-place" hidden>
+                <h3>נגישות בווילה</h3>
+                <ul class="acc-place-list"></ul>
+            </div>
+            <h3>נתקלתם בבעיה?</h3>
+            <p>אם משהו באתר או במקום לא נגיש לכם, נשמח לשמוע ולתקן.</p>
+            <ul class="acc-contact"></ul>
+            <p class="doc-date">עודכן: <span class="doc-updated"></span></p>
+        </div>
+    </dialog>
+
+    <!-- Privacy policy -->
+    <dialog class="dlg doc-dlg" id="dlg-privacy" aria-labelledby="priv-title">
+        <div class="dlg-in">
+            <button type="button" class="dlg-close" aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <h2 id="priv-title">מדיניות פרטיות</h2>
+            <p>כאן מוסבר איזה מידע נאסף כשמשתמשים באתר של וילת בוטיק מהדרין, ומה עושים איתו.</p>
+            <h3>בדיקת זמינות והוואטסאפ</h3>
+            <p>הטופס "בדיקת זמינות" לא שומר שום דבר באתר. כשלוחצים על "שליחה בוואטסאפ", נפתחת הודעה מוכנה עם הפרטים שמילאתם, ואתם מחליטים אם לשלוח אותה.</p>
+            <p>אנחנו משתמשים בפרטים רק כדי לחזור אליכם בנוגע להזמנה. אנחנו לא מעבירים אותם לאף אחד אחר, ולא שולחים לכם פרסומות בלי הסכמה.</p>
+            <h3>שירותים חיצוניים באתר</h3>
+            <ul>
+                <li><b>מפה:</b> תמונות הלוויין והמפה מגיעות מ-Esri. כשהמפה נטענת, הדפדפן פונה לשרתים שלהם.</li>
+                <li><b>ניווט וקשר:</b> הכפתורים של Waze, Google Maps ווואטסאפ פותחים את השירותים האלה, והשימוש בהם כפוף לתנאים שלהם.</li>
+            </ul>
+            <p>כמו בכל אתר, השירותים האלה רואים את כתובת ה-IP של המכשיר שלכם.</p>
+            <h3>קוקיז</h3>
+            <p>האתר לא שומר קוקיז ולא משתמש בכלי מעקב או פרסום.</p>
+            <h3>הזכויות שלכם</h3>
+            <p>אפשר לבקש לראות, לתקן או למחוק פרטים ששלחתם לנו. פנו אלינו בטלפון <a data-tel href="#"><span data-phone-text></span></a> או <a href="#" data-wa="שלום, יש לי בקשה בנוגע לפרטים שלי">בוואטסאפ</a>.</p>
+            <p class="doc-date">עודכן: <span class="doc-updated"></span></p>
+        </div>
+    </dialog>
+
+    <!-- Lightbox -->
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="תמונות" hidden>
+        <div class="lb-top">
+            <p class="lb-title"><b class="lb-name"></b> <span class="lb-count"></span></p>
+            <button type="button" class="lb-close" aria-label="סגירה"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="lb-stage">
+            <button type="button" class="lb-nav lb-prev" aria-label="התמונה הקודמת"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <figure class="lb-frame"><img alt=""><figcaption></figcaption></figure>
+            <button type="button" class="lb-nav lb-next" aria-label="התמונה הבאה"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+    </div>
+
+    <!-- on phones draw map tiles without 3D transforms: no hairline seams on retina screens -->
+    <script>window.L_DISABLE_3D = matchMedia("(pointer: coarse)").matches;</script>
+    <script src="js/leaflet.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

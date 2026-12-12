@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>וילת בוטיק מהדרין · אור הגנוז</title>
+<meta name="description" content="וילת בוטיק מהדרין באור הגנוז, למרגלות הר מירון: וילה בשתי קומות עם בריכה, חצר וגג משחקים. לשבתות, לסופי שבוע ולחופשות משפחתיות. הזמנות: 054-8001138.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/frank-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============ Fonts ============ */
+/* Display serif: Frank Ruhl Libre (Hebrew). Numerals & Latin accents: Playfair Display. Body: Heebo. All SIL OFL. */
+@font-face{font-family:"Display";font-weight:300;font-display:swap;src:url(fonts/frank-hebrew-300.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Display";font-weight:400;font-display:swap;src:url(fonts/frank-hebrew-400.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Display";font-weight:400;font-display:swap;src:url(fonts/playfair-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:"Display";font-weight:300;font-display:swap;src:url(fonts/playfair-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Body";font-weight:400 700;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Body";font-weight:400 700;font-display:swap;src:url(fonts/heebo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD}
+
+/* ============ Tokens & reset ============ */
+:root{
+  --canvas:#ffffff; --surface-grey:#f3f3f3; --surface-dark:#191917;
+  --ink:#191917; --ink-muted:rgba(25,25,23,.6); --ink-faint:rgba(25,25,23,.3);
+  --on-dark:#ffffff; --on-dark-muted:rgba(255,255,255,.6); --on-dark-faint:rgba(255,255,255,.3);
+  --line:rgba(25,25,23,.2); --line-strong:rgba(25,25,23,.4); --line-on-dark:rgba(255,255,255,.2);
+  --serif:"Display","Frank Ruhl Libre",Georgia,serif; --sans:"Body","Heebo",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --quart:cubic-bezier(.165,.84,.44,1);
+}
+html{font-size:16px}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote,dl,dd,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12}
+::selection{background:#191917;color:#fff}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.locked{overflow:hidden;height:100%;position:relative}
+.serif{font-family:var(--serif)}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums}
+.accent{font-family:var(--serif);font-weight:300;color:var(--ink-muted)}
+.dark .accent{color:var(--on-dark-muted)}
+
+/* ============ Layout ============ */
+.sec{border-top:1px dashed var(--line);background:var(--canvas);padding:6rem 1.5rem;scroll-margin-top:6rem}
+.sec.grey{background:var(--surface-grey)}
+.wrap{max-width:120rem;margin-inline:auto}
+.g12{display:grid;grid-template-columns:1fr;gap:3rem}
+@media (min-width:1024px){
+  .sec{padding:8rem 3rem}
+  .g12{grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem}
+}
+.media{position:relative;overflow:hidden;background:#e7e7e5}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r32{aspect-ratio:3/2}.r34{aspect-ratio:3/4}
+
+/* ============ Primitives ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted)}
+.eyebrow::before{content:"";width:2rem;height:1px;background:var(--ink-muted)}
+.dark .eyebrow{color:var(--on-dark-muted)}.dark .eyebrow::before{background:var(--on-dark-muted)}
+.sh .eyebrow{margin-bottom:1.5rem}
+.sh h2{max-width:18ch;font-size:2.25rem}
+@media (min-width:640px){.sh h2{font-size:3rem}}
+@media (min-width:1024px){.sh h2{font-size:4.5rem}}
+
+.btn{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 2rem;font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,opacity .3s;font-weight:500}
+.btn .ar{display:inline-block;transition:transform .4s var(--ease)}
+.btn-solid{background:#191917;color:#fff}
+.btn-ghost{border:1px dashed var(--line);color:#191917}
+.dark .btn-solid{background:#fff;color:#191917}
+.dark .btn-ghost{border-color:var(--line-on-dark);color:#fff}
+@media (hover:hover) and (min-width:769px){
+  .btn:hover .ar{transform:translateX(-.4rem)}
+  .btn-solid:hover{opacity:.9}
+  .btn-ghost:hover{background:#191917;color:#fff;border-color:#191917}
+  .dark .btn-ghost:hover{background:#fff;color:#191917;border-color:#fff}
+}
+.dl dt{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.dl dd{color:var(--ink)}
+
+/* ============ Motion ============ */
+[data-a]{will-change:transform,opacity}
+[data-a="fadeUp"]{opacity:0;transform:translateY(2.5rem);transition:opacity .72s var(--ease),transform .72s var(--ease)}
+[data-a="fade"]{opacity:0;transition:opacity .64s var(--ease)}
+[data-a="plate"]{opacity:0;transform:translateY(3.5rem) scale(1.04);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-a].in{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block;transform:translateY(110%);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.in .ln>span{transform:none;opacity:1}
+.w{display:inline-block;opacity:0;transform:translateY(.8rem);transition:opacity .72s var(--quart),transform .72s var(--quart)}
+.in .w{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-a],.ln>span,.w{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ============ Header ============ */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:50;color:#fff;mix-blend-mode:difference}
+.hdr-in{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:1.25rem 1.5rem}
+.hdr-l{display:none}
+.hdr-l p:first-child{font-size:.875rem;letter-spacing:-.02em}
+.hdr-l p:last-child{font-size:.75rem;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+.logo{display:inline-flex;align-items:center;gap:.75rem;justify-self:start}
+.logo i{width:.625rem;height:.625rem;border:1px solid currentColor;transform:rotate(45deg)}
+.logo span{font-family:var(--serif);font-size:1.25rem;letter-spacing:.04em}
+.hdr-r{justify-self:end;display:flex;align-items:center;gap:2rem}
+.hdr-r nav{display:none;gap:2rem}
+.hdr-r nav a{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;letter-spacing:.14em}
+.hdr-r nav a::before{content:"";width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s}
+.hdr-r nav a:hover::before{opacity:1}
+.menu-btn{display:inline-flex;align-items:center;gap:.75rem;font-size:.875rem;letter-spacing:.16em}
+.menu-btn .lbl{display:none}
+.menu-btn .bars{display:flex;flex-direction:column;gap:.375rem}
+.menu-btn .bars i{display:block;height:1px;width:1.5rem;background:#fff}
+@media (min-width:640px){.menu-btn .lbl{display:inline}}
+@media (min-width:1024px){
+  .hdr-in{grid-template-columns:repeat(3,1fr);padding:1.25rem 3rem}
+  .hdr-l{display:block}
+  .logo{justify-self:center}
+  .hdr-r nav{display:flex}
+}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:100svh;padding:8rem 1.5rem 4rem}
+.hero .g12{align-items:center}
+.hero h1{max-width:14ch;margin-top:1.5rem;font-size:3.75rem;line-height:1.04}
+.hero .lead{max-width:46ch;margin-top:2.5rem;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+.hero .ctas{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.hero .facts{display:none;margin-top:3rem;border-top:1px solid var(--line);padding-top:2rem}
+.hero .facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.hero .facts dd{font-size:.875rem;margin-top:.25rem}
+.cue{margin-top:3rem;display:flex;align-items:center;gap:.75rem;font-size:.6rem;letter-spacing:.3em;color:var(--ink-faint)}
+.cue i{width:1px;height:2.5rem;background:var(--line-strong)}
+@media (min-width:640px){.hero h1{font-size:4.5rem}}
+@media (min-width:1024px){
+  .hero{padding:10rem 3rem 4rem}
+  .hero h1{font-size:6rem}
+  .hero-l{grid-column:span 6}
+  .hero-r{grid-column:7/span 6}
+  .hero .facts{display:block}
+  .cue{display:none}
+}
+
+/* ============ Statement ============ */
+.stmt{padding:7rem 1.5rem}
+.stmt .wrap{max-width:80rem}
+.stmt .eyebrow{margin-bottom:3rem}
+.stmt .big{font-family:var(--serif);font-size:1.875rem;line-height:1.3;color:var(--ink)}
+.stmt .sig{display:block;margin-top:3rem;font-family:var(--serif);font-weight:300;font-size:1.25rem;color:var(--ink-muted)}
+@media (min-width:640px){.stmt .big{font-size:2.25rem}}
+@media (min-width:1024px){.stmt{padding:10rem 3rem}.stmt .big{font-size:3rem;line-height:1.25}}
+
+/* ============ Spaces (featured) ============ */
+.works{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:4rem}
+.works figcaption,.cap{border-top:1px dashed var(--line);margin-top:1.5rem;padding-top:1.25rem;display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem}
+.cap h3{font-family:var(--sans);font-size:1.25rem;font-weight:500;letter-spacing:0}
+.cap p{font-size:.875rem;color:var(--ink-muted);margin-top:.25rem}
+.cap .yr{font-family:var(--serif);font-size:1rem;white-space:nowrap}
+.px img{inset:-2.5rem 0;height:calc(100% + 5rem)}
+@media (min-width:1024px){
+  .works{margin-top:6rem;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2rem;row-gap:0}
+  .works article{grid-column:1/span 7}
+  .works article:nth-child(even){grid-column:6/span 7;margin-top:6rem}
+}
+
+/* ============ Pinned CTAs ============ */
+.pin{border-top:1px dashed var(--line);background:var(--surface-dark);color:var(--on-dark);min-height:100svh;display:flex;align-items:center;padding:6rem 1.5rem;scroll-margin-top:6rem}
+.pin .wrap{width:100%}
+.pin .g12{align-items:center}
+.pin .copy{max-width:34rem}
+.pin .eyebrow{margin-bottom:1.5rem}
+.pin h2{font-size:2.25rem;color:var(--on-dark)}
+.pin .body{margin-top:2rem;font-size:1.125rem;line-height:1.625;color:var(--on-dark-muted)}
+.pin .ctas{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.pin.center .copy{max-width:40rem;margin-inline:auto;text-align:center}
+.pin.center .ctas{justify-content:center}
+.pin .tel{display:block;margin-top:2.5rem;font-family:var(--serif);font-size:2.25rem;direction:ltr;color:var(--on-dark)}
+@media (min-width:640px){.pin h2{font-size:3rem}}
+@media (min-width:1024px){
+  .pin{padding:6rem 3rem}
+  .pin h2{font-size:3.75rem}
+  .pin .copy-col{grid-column:span 6}
+  .pin .img-col{grid-column:8/span 5}
+}
+
+/* ============ Principles ============ */
+.cards{margin-top:4rem;display:grid;grid-template-columns:1fr;column-gap:3rem;row-gap:2.5rem}
+.cards article{border-top:1px dashed var(--line);padding-top:2rem;display:flex;flex-direction:column}
+.cards .num{font-size:1.5rem}
+.cards h3{margin-top:1.5rem;font-family:var(--sans);font-size:1.25rem;font-weight:500;line-height:1.25;letter-spacing:0}
+.cards p{margin-top:.75rem;line-height:1.625;color:var(--ink-muted)}
+@media (min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* ============ About ============ */
+.about h2{max-width:20ch;margin-top:2rem;font-size:2.25rem;line-height:1.1}
+.about .paras p{max-width:52ch;line-height:1.625;color:var(--ink-muted)}
+.about .paras p+p{margin-top:1.5rem}
+.photos{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:1.5rem}
+.photos .media img{transition:transform .7s var(--ease)}
+.ledger{margin-top:4rem;border-top:1px dashed var(--line);padding-top:2.5rem;display:grid;grid-template-columns:repeat(2,1fr);column-gap:2rem;row-gap:1.5rem}
+.ledger dd{margin-top:.5rem}
+@media (min-width:640px){.about h2{font-size:3rem}.photos{grid-template-columns:repeat(3,1fr)}.ledger{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){
+  .about h2{font-size:3.75rem}
+  .about .l{grid-column:span 7}.about .r{grid-column:span 5}
+  .photos{margin-top:5rem}
+}
+@media (hover:hover) and (min-width:769px){.photos .media:hover img{transform:scale(1.06)}}
+
+/* ============ Process ============ */
+.proc-l .sticky{position:static}
+.steps li{border-top:1px dashed var(--line);padding-block:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.steps .num{font-size:4.5rem;line-height:1;color:var(--ink-faint)}
+.steps h3{font-family:var(--sans);font-size:1.5rem;font-weight:500;letter-spacing:0}
+.steps p{margin-top:1rem;max-width:48ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+@media (min-width:640px){.steps li{flex-direction:row;gap:3rem;padding-block:3rem}.steps .num{font-size:6rem}.steps .t{padding-top:.75rem}}
+@media (min-width:1024px){
+  .proc-l{grid-column:span 5}.proc-l .sticky{position:sticky;top:8rem}
+  .proc-r{grid-column:span 7}
+  .steps h3{font-size:1.875rem}
+}
+
+/* ============ Amenities (acquire) ============ */
+.acq-head{display:flex;flex-direction:column;gap:2.5rem}
+.acq-head>p{max-width:42ch;line-height:1.625;color:var(--ink-muted)}
+.sale{margin-top:4rem;display:grid;grid-template-columns:1fr;column-gap:2.5rem;row-gap:3.5rem}
+.sale .lift{transition:transform .6s var(--ease)}
+.sale .cap{align-items:flex-start}
+.sale .cap p{margin-top:.5rem}
+.sale .cap .ed{font-size:.75rem;letter-spacing:.16em;color:var(--ink-faint);margin-top:.25rem}
+.sale .cap .yr{font-size:1.25rem}
+.acq-cta{margin-top:4rem;text-align:center}
+@media (min-width:640px){.sale{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.acq-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+@media (hover:hover) and (min-width:769px){.sale a:hover .lift{transform:translateY(-.75rem)}}
+
+/* ============ Testimonials ============ */
+.quotes{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:2.5rem}
+.quotes figure{border-top:1px dashed var(--line);padding-top:2rem;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.quotes blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.625}
+.quotes figcaption{margin-top:2.5rem}
+.quotes figcaption p+p{font-size:.875rem;color:var(--ink-muted);margin-top:.25rem}
+@media (min-width:768px){.quotes{grid-template-columns:repeat(2,1fr);column-gap:4rem}}
+@media (min-width:1024px){.quotes blockquote{font-size:1.75rem}}
+
+/* ============ Nearby (exhibitions) ============ */
+.near .sh{margin-bottom:4rem}
+.venues{display:grid;grid-template-columns:1fr}
+.venues li{border-top:1px dashed var(--line);padding-block:1.5rem;display:flex;align-items:baseline;gap:1.25rem}
+.venues .num{font-size:.875rem;color:var(--ink-muted)}
+.venues span+span{font-family:var(--serif);font-size:1.25rem}
+@media (min-width:640px){.venues{grid-template-columns:repeat(2,1fr);column-gap:2rem}}
+@media (min-width:1024px){.venues{grid-template-columns:repeat(3,1fr)}.venues span+span{font-size:1.5rem}}
+
+/* ============ FAQ ============ */
+.faq-row{border-top:1px dashed var(--line)}
+.faq-row button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding-block:2rem;text-align:right}
+.faq-row .q{font-family:var(--sans);font-size:1.25rem;font-weight:500}
+.faq-row .plus{font-size:1.5rem;line-height:1;transition:transform .45s var(--ease);font-family:var(--sans);font-weight:300}
+.faq-row.open .plus{transform:rotate(45deg)}
+.faq-row .panel{height:0;opacity:0;overflow:hidden;transition:height .55s var(--ease),opacity .55s var(--ease)}
+.faq-row.open .panel{opacity:1}
+.faq-row .panel p{padding-bottom:2.5rem;max-width:60ch;font-size:1.125rem;line-height:1.625;color:var(--ink-muted)}
+.faq-row .panel a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+@media (min-width:1024px){.faq-l{grid-column:span 4}.faq-r{grid-column:span 8}.faq-row .q{font-size:1.5rem}}
+
+/* ============ Footer ============ */
+footer{background:var(--surface-dark);color:#fff;padding:6rem 1.5rem 3rem}
+footer .g12{gap:4rem}
+footer .tag{margin-top:1.5rem;max-width:28ch;font-family:var(--serif);font-weight:300;font-size:1.5rem;color:var(--on-dark-muted)}
+footer .mail{display:inline-block;margin-top:2rem;font-size:1rem;letter-spacing:.16em;direction:ltr;transition:color .3s}
+footer .mail:hover{color:var(--on-dark-muted)}
+.fcol .t{font-size:.75rem;letter-spacing:.18em;color:var(--on-dark-faint)}
+.fcol ul{margin-top:1.5rem;display:grid;gap:.75rem}
+.fcol a{color:var(--on-dark-muted);transition:color .3s}
+.fcol a:hover{color:#fff}
+.giant{margin-top:6rem;overflow:hidden;text-align:center;font-family:var(--sans);font-size:18vw;font-weight:700;line-height:.9;letter-spacing:-.04em;color:rgba(255,255,255,.1);user-select:none}
+.legal{margin-top:3rem;border-top:1px dashed var(--line-on-dark);padding-top:2rem;display:flex;flex-direction:column;gap:1rem;justify-content:space-between;font-size:.875rem;color:var(--on-dark-faint)}
+@media (min-width:640px){.legal{flex-direction:row}}
+@media (min-width:1024px){
+  footer{padding:6rem 3rem 3rem}
+  footer .g12{gap:3rem}
+  .fb{grid-column:span 5}.fc2{grid-column:span 2}.fc3{grid-column:span 3}
+}
+
+/* ============ Modal menu ============ */
+.mm{position:fixed;inset:0;z-index:60;color:#fff;visibility:hidden;pointer-events:none}
+.mm.open{visibility:visible;pointer-events:auto}
+.mm .bg{position:absolute;inset:0;background:#191917;transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease)}
+.mm.open .bg{transform:scaleY(1)}
+.mm-in{position:relative;height:100%;display:flex;flex-direction:column;padding:1.5rem 1.5rem 2.5rem}
+.mm-top{display:flex;justify-content:space-between;align-items:center;font-size:.75rem}
+.mm-top span{letter-spacing:.28em;color:var(--on-dark-faint)}
+.mm-top button{letter-spacing:.18em;transition:color .3s}
+.mm-top button:hover{color:var(--on-dark-muted)}
+.mm nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.mm nav a{display:flex;align-items:baseline;gap:1.25rem;opacity:0;transform:translateY(1.5rem);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.mm nav .num{width:2rem;font-size:.875rem;color:var(--on-dark-muted)}
+.mm nav .lb{font-family:var(--serif);font-size:3rem;line-height:1.15;transition:color .3s,font-weight .3s}
+.mm nav a:hover .lb{font-weight:300;color:var(--on-dark-muted)}
+.mm.open nav a{opacity:1;transform:none}
+.mm .mm-b{border-top:1px dashed var(--line-on-dark);padding-top:2rem;display:flex;flex-direction:column;gap:1.5rem;justify-content:space-between;opacity:0;transition:opacity .5s var(--ease)}
+.mm.open .mm-b{opacity:1;transition-delay:.6s}
+.mm-b .big{font-size:1.125rem;direction:ltr;display:inline-block}
+.mm-b small{display:block;font-size:.875rem;color:var(--on-dark-muted);margin-top:.25rem}
+.mm-b ul{display:flex;gap:1.5rem;font-size:.875rem;letter-spacing:.16em;color:var(--on-dark-muted)}
+.mm-b ul a:hover{color:#fff}
+@media (min-width:640px){.mm nav .lb{font-size:3.75rem}.mm .mm-b{flex-direction:row;align-items:flex-end}}
+@media (min-width:1024px){.mm-in{padding:1.5rem 3rem 2.5rem}.mm nav .lb{font-size:4.5rem}}
+
+/* Hebrew reads poorly with wide tracking: keep the uppercase-label rhythm, but tighter */
+.eyebrow,.hdr-r nav a,.menu-btn,.btn,.dl dt,.fcol .t,.mm-top span,.mm-top button,.cue,.sale .cap .ed,.mm-b ul,.hdr-l p:last-child{letter-spacing:.05em}
+.btn{font-size:.95rem}
+
+/* Floating WhatsApp (mobile only) */
+.fab{position:fixed;bottom:1rem;left:1rem;z-index:40;width:3.5rem;height:3.5rem;border-radius:50%;background:#191917;color:#fff;display:grid;place-items:center;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.2);transition:opacity .3s}
+.fab svg{width:1.6rem;height:1.6rem}
+@media (min-width:1024px){.fab{display:none}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= Header ================= -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-l">
+      <p>וילת בוטיק · אור הגנוז</p>
+      <p>שבתות · משפחות · נוף לגליל</p>
+    </div>
+    <a class="logo" href="#top" aria-label="וילת בוטיק מהדרין, לראש העמוד"><i></i><span>מהדרין</span></a>
+    <div class="hdr-r">
+      <nav aria-label="ראשי">
+        <a href="#spaces">חללים</a>
+        <a href="#about">הוילה</a>
+        <a href="#stay">השהייה</a>
+      </nav>
+      <button class="menu-btn" id="menuOpen" aria-haspopup="dialog" aria-controls="menu"><span class="lbl">תפריט</span><span class="bars"><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="wrap g12">
+    <div class="hero-l">
+      <span class="eyebrow" data-a="fade">וילת בוטיק · אור הגנוז</span>
+      <h1 data-lines data-stagger="140">שבת <span class="accent">שקטה,</span> מול הרי הגליל.</h1>
+      <p class="lead" data-words data-stagger="18" data-delay="500">וילת בוטיק מהדרין היא וילה מרווחת בשתי קומות במושב אור הגנוז, למרגלות הר מירון. בריכה מוארת, חצר ירוקה, גג משחקים ושולחן ארוך לכל המשפחה, לשבתות, לסופי שבוע ולחופשות.</p>
+      <div class="ctas" data-a="fadeUp" data-delay="800">
+        <a class="btn btn-solid wa" href="#">בדיקת תאריכים <span class="ar">←</span></a>
+        <a class="btn btn-ghost" href="#spaces">לסיור בוילה <span class="ar">←</span></a>
+      </div>
+      <div class="facts" data-a="fade" data-delay="1000">
+        <dl class="dl">
+          <div><dt>מיקום</dt><dd>אור הגנוז, ליד מירון</dd></div>
+          <div><dt>הבית</dt><dd>שתי קומות</dd></div>
+          <div><dt>בחוץ</dt><dd>בריכה, חצר וגג</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="hero-r" data-a="plate" data-delay="200">
+      <div class="media r34"><img src="img/photos/pool.jpg" alt="הבריכה המוארת של וילת בוטיק מהדרין בערב" style="object-position:62% 50%"></div>
+    </div>
+  </div>
+  <div class="cue" data-a="fade" data-delay="1400">גללו פנימה<i></i></div>
+</section>
+
+<!-- ================= Statement ================= -->
+<section class="sec stmt">
+  <div class="wrap">
+    <span class="eyebrow" data-a="fade">המקום</span>
+    <p class="big" data-words data-stagger="30">יש מקומות שנבנו כדי לעבור בהם, ויש מקומות שנבנו כדי לעצור. כאן השולחן ארוך מספיק לכל המשפחה, הבריכה מוארת עד מאוחר, והר מירון נשאר בחלון גם כשהשבת נכנסת.</p>
+    <span class="sig" data-a="fadeUp" data-delay="400">— וילת בוטיק מהדרין</span>
+  </div>
+</section>
+
+<!-- ================= Spaces (featured works) ================= -->
+<section class="sec" id="spaces">
+  <div class="wrap">
+    <div class="sh">
+      <span class="eyebrow" data-a="fade">חללי הוילה</span>
+      <h2 data-lines>בית אחד, <span class="accent">הרבה</span> מקומות להיות בהם.</h2>
+    </div>
+    <div class="works" id="works"></div>
+  </div>
+</section>
+
+<!-- ================= Pinned CTA #1 ================= -->
+<section class="pin dark">
+  <div class="wrap g12">
+    <div class="copy-col"><div class="copy">
+      <span class="eyebrow" data-a="fade">שבת בגליל</span>
+      <h2 data-lines>שבת אחת שזוכרים כל השנה.</h2>
+      <p class="body" data-words data-stagger="16">וילה שלמה רק לכם: שולחן לכל המשפחה, מקררים גדולים, בר מים חמים ושקט של מושב. אתם מביאים את המשפחה, השאר כבר מוכן.</p>
+      <div class="ctas" data-a="fadeUp" data-delay="300"><a class="btn btn-solid wa" href="#">בדיקת תאריכים בווטסאפ <span class="ar">←</span></a></div>
+    </div></div>
+    <div class="img-col" data-a="plate"><div class="media r34"><img src="img/photos/dining.jpg" alt="" loading="lazy"></div></div>
+  </div>
+</section>
+
+<!-- ================= Principles ================= -->
+<section class="sec grey">
+  <div class="wrap">
+    <div class="sh">
+      <span class="eyebrow" data-a="fade">מה חשוב לנו</span>
+      <h2 data-lines>שלושה דברים שאנחנו מקפידים עליהם.</h2>
+    </div>
+    <div class="cards">
+      <article data-a="fadeUp" data-delay="0"><span class="num">01</span><h3>נקיון בלי פשרות.</h3><p>הוילה מוכנה לכל אירוח: מצעים נקיים, מגבות בשפע וכל פינה מסודרת.</p></article>
+      <article data-a="fadeUp" data-delay="90"><span class="num">02</span><h3>מקום לכל המשפחה.</h3><p>סלון גדול, שולחן ארוך וחדרים נוחים, כך שאף אחד לא מרגיש צפוף.</p></article>
+      <article data-a="fadeUp" data-delay="180"><span class="num">03</span><h3>שבת כמו בבית.</h3><p>מקררים גדולים, בר מים חמים וקרים, ומושב דתי ושקט ליד מירון.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= About ================= -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="g12">
+      <div class="l">
+        <span class="eyebrow" data-a="fade">על הוילה</span>
+        <h2 data-lines>בית גדול, בקצב של מושב קטן.</h2>
+      </div>
+      <div class="r paras">
+        <p data-words data-stagger="10">הוילה נמצאת במושב אור הגנוז שבגליל העליון, על המדרון של הר מירון ודקות נסיעה מצפת. מסביב יש שקט, אוויר הרים ונוף פתוח, ובערב רואים את ההר מהמרפסת.</p>
+        <p data-words data-stagger="10">בפנים מחכים סלון מואר עם תקרה גבוהה, פינת אוכל עם שולחן ארוך לסעודות, ומטבח מאובזר עם שני מקררים גדולים. חדרי השינה נוחים, עם מזגן, טלוויזיה ויציאה למרפסת.</p>
+        <p data-words data-stagger="10">בחוץ יש בריכה מוארת, חצר עם דשא וכיסאות תלויים, וגג עם פינג פונג וכדורגל שולחן. מספיק מקום לילדים לשחק ולמבוגרים לנוח.</p>
+      </div>
+    </div>
+    <div class="photos">
+      <div class="media r32" data-a="plate" data-delay="0"><img src="img/photos/living.jpg" alt="הסלון ופינת האוכל" loading="lazy"></div>
+      <div class="media r32" data-a="plate" data-delay="100"><img src="img/photos/kitchen.jpg" alt="המטבח" loading="lazy"></div>
+      <div class="media r32" data-a="plate" data-delay="200"><img src="img/photos/bedroom-2.jpg" alt="חדר שינה" loading="lazy"></div>
+    </div>
+    <dl class="dl ledger" data-a="fadeUp">
+      <div><dt>מיקום</dt><dd>אור הגנוז, הגליל העליון</dd></div>
+      <div><dt>הבית</dt><dd>שתי קומות</dd></div>
+      <div><dt>בחוץ</dt><dd>בריכה, חצר וגג משחקים</dd></div>
+      <div><dt>להזמנות</dt><dd><a href="tel:+972548001138" dir="ltr">054-8001138</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= Stay (process) ================= -->
+<section class="sec" id="stay">
+  <div class="wrap g12">
+    <div class="proc-l"><div class="sticky sh">
+      <span class="eyebrow" data-a="fade">איך זה עובד</span>
+      <h2 data-lines>מהודעה אחת ועד שבת בגליל.</h2>
+    </div></div>
+    <div class="proc-r">
+      <ol class="steps">
+        <li data-a="fadeUp"><span class="num">01</span><div class="t"><h3>כותבים לנו</h3><p>שולחים הודעה בווטסאפ או מתקשרים, עם התאריכים ומספר האורחים.</p></div></li>
+        <li data-a="fadeUp"><span class="num">02</span><div class="t"><h3>מתאמים</h3><p>חוזרים אליכם עם זמינות ומחיר, ומתאמים יחד את כל הפרטים.</p></div></li>
+        <li data-a="fadeUp"><span class="num">03</span><div class="t"><h3>מגיעים</h3><p>הכתובת נשלחת עם אישור ההזמנה, והוילה מחכה לכם נקייה ומוכנה.</p></div></li>
+        <li data-a="fadeUp"><span class="num">04</span><div class="t"><h3>נחים</h3><p>בריכה, גג, שולחן ארוך ונוף להרים. כל השאר כבר עליכם.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Amenities (acquire) ================= -->
+<section class="sec" id="amenities">
+  <div class="wrap">
+    <div class="acq-head">
+      <div class="sh">
+        <span class="eyebrow" data-a="fade">מה כלול</span>
+        <h2 data-lines>כל מה שצריך, כבר כאן.</h2>
+      </div>
+      <p data-a="fade">כל האירוח כולל את הוילה כולה, רק לכם. מצעים ומגבות, מטבח מאובזר, בר מים חמים וקרים, בריכה, חצר וגג משחקים.</p>
+    </div>
+    <div class="sale" id="sale"></div>
+    <div class="acq-cta" data-a="fadeUp"><a class="btn btn-solid wa" href="#">לבדיקת תאריכים <span class="ar">←</span></a></div>
+  </div>
+</section>
+
+<!-- ================= Pinned CTA #2 (contact) ================= -->
+<section class="pin dark center" id="contact">
+  <div class="wrap">
+    <div class="copy">
+      <span class="eyebrow" data-a="fade">הזמנה</span>
+      <h2 data-lines>מתחילים בהודעה אחת.</h2>
+      <p class="body" data-words data-stagger="16">שלחו לנו את התאריכים ומספר האורחים, ונחזור אליכם עם זמינות ומחיר. בלי התחייבות, עם תשובה אמיתית.</p>
+      <a class="tel" href="tel:+972548001138" data-a="fadeUp" data-delay="200">054-8001138</a>
+      <div class="ctas" data-a="fadeUp" data-delay="300">
+        <a class="btn btn-solid wa" href="#">הודעה בווטסאפ <span class="ar">←</span></a>
+        <a class="btn btn-ghost" href="tel:+972548001138">התקשרו עכשיו <span class="ar">←</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Testimonials ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <span class="eyebrow" data-a="fade">אורחים מספרים</span>
+      <h2 data-lines>מה אמרו עלינו בגוגל.</h2>
+    </div>
+    <div class="quotes">
+      <figure data-a="fadeUp" data-delay="0">
+        <blockquote>“מאוד נהנינו בוילת בוטיק מהדרין. היינו לסוף שבוע, חמישי, שישי ושבת, והיה מקסים! הוילה הייתה נקייה מאוד, היו מגבות בשפע ובר מים חמים וקרים.”</blockquote>
+        <figcaption><p>אפרת פנחסי</p><p>ביקורת בגוגל</p></figcaption>
+      </figure>
+      <figure data-a="fadeUp" data-delay="110">
+        <blockquote>“רצינו להודות על שבת מהנה במיוחד בוילת בוטיק מהדרין באור הגנוז. אירוח מושלם בוילה מטופחת, נקייה ומרווחת, עם חדרים מפוארים ומאובזרים היטב.”</blockquote>
+        <figcaption><p>Chavy F</p><p>ביקורת בגוגל</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Nearby (exhibitions) ================= -->
+<section class="sec grey near">
+  <div class="wrap">
+    <div class="sh">
+      <span class="eyebrow" data-a="fade">בסביבה</span>
+      <h2 data-lines>הגליל, ממש מעבר לפינה.</h2>
+    </div>
+    <ul class="venues" id="venues"></ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec">
+  <div class="wrap g12">
+    <div class="faq-l"><div class="sh">
+      <span class="eyebrow" data-a="fade">שאלות</span>
+      <h2 data-lines>לפני שמזמינים.</h2>
+    </div></div>
+    <div class="faq-r" id="faq"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="dark">
+  <div class="wrap">
+    <div class="g12">
+      <div class="fb" data-a="fadeUp">
+        <a class="logo" href="#top"><i></i><span>מהדרין</span></a>
+        <p class="tag">שבת שקטה, מול הרי הגליל.</p>
+        <a class="mail" href="tel:+972548001138">054-8001138</a>
+      </div>
+      <div class="fcol fc2"><p class="t">באתר</p><ul>
+        <li><a href="#spaces">חללים</a></li><li><a href="#about">הוילה</a></li><li><a href="#stay">השהייה</a></li><li><a href="#amenities">מה כלול</a></li>
+      </ul></div>
+      <div class="fcol fc2"><p class="t">הזמנה</p><ul>
+        <li><a class="wa" href="#">ווטסאפ</a></li><li><a href="tel:+972548001138">טלפון</a></li><li><a href="#contact">צרו קשר</a></li>
+      </ul></div>
+      <div class="fcol fc3"><p class="t">הגעה</p><ul>
+        <li><a href="https://waze.com/ul?ll=33.006752,35.446403&navigate=yes" target="_blank" rel="noreferrer noopener">ניווט ב-Waze</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=33.006752,35.446403" target="_blank" rel="noreferrer noopener">Google Maps</a></li>
+        <li><span style="color:var(--on-dark-faint)">אור הגנוז, הגליל העליון</span></li>
+      </ul></div>
+    </div>
+    <div class="giant" data-a="fadeUp" aria-hidden="true">מהדרין</div>
+    <div class="legal"><p>© <span id="yr">2026</span> וילת בוטיק מהדרין. כל הזכויות שמורות.</p><p>אור הגנוז · הגליל העליון</p></div>
+  </div>
+</footer>
+
+<!-- ================= Modal menu ================= -->
+<div class="mm" id="menu" role="dialog" aria-modal="true" aria-label="תפריט" aria-hidden="true">
+  <div class="bg"></div>
+  <div class="mm-in">
+    <div class="mm-top"><span>תפריט</span><button id="menuClose">סגירה ✕</button></div>
+    <nav id="mmNav"></nav>
+    <div class="mm-b">
+      <div><a class="big" href="tel:+972548001138">054-8001138</a><small>אור הגנוז · הגליל העליון</small></div>
+      <ul><li><a class="wa" href="#">ווטסאפ</a></li><li><a href="https://waze.com/ul?ll=33.006752,35.446403&navigate=yes" target="_blank" rel="noreferrer noopener">Waze</a></li></ul>
+    </div>
+  </div>
+</div>
+
+<a class="fab wa" href="#" aria-label="הזמנה בווטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<script src="js/lenis.min.js"></script>
+<script>
+/* ================= Data ================= */
+const PHONE = '972548001138';
+const WA = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent('שלום, אשמח לבדוק תאריכים פנויים בוילת בוטיק מהדרין');
+
+const SPACES = [
+  { t: 'הסלון', m: 'תקרה גבוהה ואור טבעי מכל הכיוונים', y: 'פנים', img: 'living-day', r: 'r32' },
+  { t: 'המרפסת והחצר', m: 'דק עץ ודשא, מול נוף ההרים', y: 'חוץ', img: 'patio-room', r: 'r32' },
+  { t: 'פינת הגינה', m: 'כיסאות תלויים, פרחים ופינת ישיבה', y: 'חוץ', img: 'garden', r: 'r34' },
+  { t: 'גג המשחקים', m: 'פינג פונג וכדורגל שולחן עם נוף להר מירון', y: 'גג', img: 'roof-games', r: 'r32' },
+  { t: 'המרפסת בערב', m: 'פינת ישיבה שקטה כשההר מחשיך', y: 'חוץ', img: 'terrace-evening', r: 'r32' },
+  { t: 'הכניסה לוילה', m: 'בית אבן בשתי קומות, עם חניה צמודה', y: 'חוץ', img: 'front', r: 'r32' },
+];
+const INCLUDED = [
+  { t: 'חדרי השינה', m: 'מזגן, טלוויזיה ויציאה למרפסת', e: 'מצעים ומגבות כלולים', y: 'פנים', img: 'bedroom', r: 'r32' },
+  { t: 'הבריכה', m: 'בריכה מוארת בחצר, עם פינות ישיבה', e: 'רק לאורחי הוילה', y: 'חוץ', img: 'pool', r: 'r32' },
+  { t: 'המטבח', m: 'שני מקררים גדולים, תנורים וכיריים', e: 'בר מים חמים וקרים', y: 'פנים', img: 'kitchen', r: 'r32' },
+  { t: 'פינת האוכל', m: 'שולחן ארוך לסעודות שבת עם כל המשפחה', e: 'מקום לכולם', y: 'פנים', img: 'dining', r: 'r34' },
+];
+const NEARBY = ['קבר רשב״י, מירון', 'העיר העתיקה בצפת', 'עמוקה', 'נחל עמוד', 'שמורת הר מירון', 'ראש פינה', 'הכנרת', 'טבריה', 'הר כנען'];
+const FAQ = [
+  ['איך מזמינים?', 'שולחים הודעה <a class="wa" href="#">בווטסאפ</a> או מתקשרים ל-<a href="tel:+972548001138" dir="ltr">054-8001138</a> עם התאריכים ומספר האורחים, ונחזור אליכם עם זמינות ומחיר.'],
+  ['הוילה מתאימה לשבת?', 'הוילה נמצאת במושב אור הגנוז הסמוך למירון, ויש בה מקררים גדולים ובר מים חמים וקרים. לכל שאלה על התאמה לשבת, כתבו לנו ונשמח לפרט.'],
+  ['מה יש בחוץ?', 'בריכה מוארת בחצר, דשא ופינות ישיבה, כיסאות תלויים בגינה, וגג עם פינג פונג, כדורגל שולחן ונוף להר מירון.'],
+  ['איפה בדיוק הוילה?', 'במושב אור הגנוז בגליל העליון, ליד מירון ודקות מצפת. הכתובת המדויקת נשלחת עם אישור ההזמנה, ואפשר לנווט ישירות <a href="https://waze.com/ul?ll=33.006752,35.446403&navigate=yes" target="_blank" rel="noopener">ב-Waze</a>.'],
+];
+const NAV = [['חללים', '#spaces'], ['הוילה', '#about'], ['השהייה', '#stay'], ['מה כלול', '#amenities'], ['הזמנה', '#contact']];
+const pad = n => String(n).padStart(2, '0');
+const img = n => `img/photos/${n}.jpg`;
+
+/* ================= Render lists ================= */
+document.getElementById('works').innerHTML = SPACES.map(s => `
+  <article>
+    <figure data-a="plate">
+      <div class="media ${s.r} px"><img src="${img(s.img)}" alt="${s.t} — ${s.m}" loading="lazy"></div>
+      <figcaption class="cap"><div><h3>${s.t}</h3><p>${s.m}</p></div><span class="yr">${s.y}</span></figcaption>
+    </figure>
+  </article>`).join('');
+
+document.getElementById('sale').innerHTML = INCLUDED.map((s, i) => `
+  <article data-a="fadeUp" data-delay="${(i % 2) * 90}">
+    <a class="wa" href="#" aria-label="בדיקת תאריכים: ${s.t}">
+      <div class="lift"><div class="media ${s.r}"><img src="${img(s.img)}" alt="${s.t}" loading="lazy"></div></div>
+      <div class="cap"><div><h3>${s.t}</h3><p>${s.m}</p><p class="ed">${s.e}</p></div><span class="yr">${s.y}</span></div>
+    </a>
+  </article>`).join('');
+
+document.getElementById('venues').innerHTML = NEARBY.map((v, i) =>
+  `<li data-a="fadeUp" data-delay="${(i % 3) * 80}"><span class="num">${pad(i + 1)}</span><span>${v}</span></li>`).join('');
+
+document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) => `
+  <div class="faq-row" data-a="fade" data-delay="${i * 80}">
+    <h3><button id="fq${i}" aria-expanded="false" aria-controls="fp${i}"><span class="q">${q}</span><span class="plus" aria-hidden="true">+</span></button></h3>
+    <div class="panel" id="fp${i}" role="region" aria-labelledby="fq${i}"><p>${a}</p></div>
+  </div>`).join('');
+
+document.getElementById('mmNav').innerHTML = NAV.map(([l, h], i) =>
+  `<a href="${h}" style="transition-delay:${180 + i * 70}ms"><span class="num">${pad(i + 1)}</span><span class="lb">${l}</span></a>`).join('');
+
+document.querySelectorAll('.wa').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ================= Text engines ================= */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Word reveal: wrap every word in an inline-block span with a staggered delay.
+document.querySelectorAll('[data-words]').forEach(el => {
+  const st = +el.dataset.stagger || 16, d0 = +el.dataset.delay || 0;
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map((w, i) => `<span class="w" style="transition-delay:${d0 + i * st}ms">${w}</span>`).join(' ');
+});
+
+// Line reveal: split into words, measure visual lines, wrap each line in a clip.
+function splitLines(el) {
+  if (!el._src) el._src = el.innerHTML;
+  el.innerHTML = el._src;
+  const tmp = [];
+  el.childNodes.forEach(n => {
+    if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(p => p && tmp.push(/\s/.test(p) ? ' ' : `<span class="tw">${p}</span>`));
+    else n.textContent.split(/(\s+)/).forEach(p => p && tmp.push(/\s/.test(p) ? ' ' : `<span class="tw ${n.className}">${p}</span>`));
+  });
+  el.innerHTML = tmp.join('');
+  const lines = []; let top = null;
+  el.querySelectorAll('.tw').forEach(w => {
+    const t = w.offsetTop;
+    if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; }
+    lines[lines.length - 1].push(w.outerHTML);
+  });
+  const st = +el.dataset.stagger || 90;
+  el.innerHTML = lines.map((l, i) => `<span class="ln"><span style="transition-delay:${i * st}ms">${l.join(' ')}</span></span>`).join('');
+}
+const lineEls = [...document.querySelectorAll('[data-lines]')];
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  lineEls.forEach(splitLines);
+  let w = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; lineEls.forEach(splitLines); } });
+  observeAll();
+});
+
+/* ================= Reveal on enter ================= */
+function observeAll() {
+  document.querySelectorAll('[data-a]').forEach(el => {
+    const d = el.dataset.delay; if (d) el.style.transitionDelay = d + 'ms';
+  });
+  const targets = document.querySelectorAll('[data-a],[data-lines],[data-words]');
+  if (reduce || !('IntersectionObserver' in window)) { targets.forEach(t => t.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  targets.forEach(t => io.observe(t));
+}
+
+/* ================= Smooth scroll ================= */
+let lenis = null;
+if (window.Lenis && !reduce) {
+  lenis = new Lenis({ smoothWheel: true });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('href').length < 2) return;
+  const tgt = document.querySelector(a.getAttribute('href'));
+  if (!tgt) return;
+  e.preventDefault();
+  const wasOpen = menu.classList.contains('open');
+  if (wasOpen) closeMenu();
+  setTimeout(() => lenis ? lenis.scrollTo(tgt, { offset: 0 }) : tgt.scrollIntoView({ behavior: 'smooth' }), wasOpen ? 350 : 0);
+});
+
+/* ================= Parallax (spaces) ================= */
+const pxEls = [...document.querySelectorAll('.px img')];
+const pxOn = () => innerWidth > 768 && !reduce;
+function parallax() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), vh = innerHeight;
+  pxEls.forEach(im => {
+    if (!pxOn()) { im.style.transform = ''; return; }
+    const r = im.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    im.style.transform = `translateY(${(2.5 - 5 * p) * rem}px)`;
+  });
+  requestAnimationFrame(parallax);
+}
+requestAnimationFrame(parallax);
+
+/* ================= FAQ ================= */
+document.querySelectorAll('.faq-row').forEach(row => {
+  const btn = row.querySelector('button'), panel = row.querySelector('.panel');
+  btn.addEventListener('click', () => {
+    const open = !row.classList.contains('open');
+    row.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    panel.style.height = open ? panel.scrollHeight + 'px' : '0px';
+  });
+  new ResizeObserver(() => { if (row.classList.contains('open')) panel.style.height = panel.firstElementChild.offsetHeight + 'px'; }).observe(panel.firstElementChild);
+});
+
+/* ================= Modal menu ================= */
+const menu = document.getElementById('menu');
+function openMenu() {
+  menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('locked'); lenis && lenis.stop();
+  document.getElementById('menuClose').focus();
+}
+function closeMenu() {
+  menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true');
+  document.documentElement.classList.remove('locked'); lenis && lenis.start();
+}
+document.getElementById('menuOpen').addEventListener('click', openMenu);
+document.getElementById('menuClose').addEventListener('click', closeMenu);
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+</script>
+</body>
+</html>
